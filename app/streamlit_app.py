@@ -17,7 +17,174 @@ from signalstack.domain.stack import (add_source, approve_all_valid, build_stack
 from signalstack.domain.uploads import KINDS, ingest_bytes, list_uploads
 from signalstack.domain.reassess import apply_reassessment, get_change, list_changes, reassess_context
 
-st.set_page_config(page_title="Signal Stack", layout="wide")
+st.set_page_config(
+    page_title="Signal Stack",
+    page_icon="📡",
+    layout="wide",
+    initial_sidebar_state="expanded",
+)
+st.markdown(
+    """
+    <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap');
+
+    :root {
+        --ink: #182230;
+        --muted: #6e7b8b;
+        --line: #e7edf4;
+        --blue: #4168df;
+        --blue-dark: #3154c5;
+        --blue-pale: #eef3ff;
+        --canvas: #f5f8fc;
+    }
+
+    html, body, [class*="css"] {
+        font-family: "DM Sans", sans-serif;
+        color: var(--ink);
+    }
+    .stApp { background: var(--canvas); }
+    [data-testid="stHeader"] { background: rgba(245, 248, 252, .9); }
+    [data-testid="stAppViewContainer"] .main .block-container {
+        max-width: 1480px;
+        padding: 2rem 2.5rem 4rem;
+    }
+    [data-testid="stSidebar"] {
+        background: #fff;
+        border-right: 1px solid var(--line);
+    }
+    [data-testid="stSidebar"] > div:first-child { padding-top: 1.3rem; }
+
+    h1, h2, h3, h4 {
+        color: var(--ink);
+        font-family: "Manrope", sans-serif !important;
+        letter-spacing: -.025em;
+    }
+    h1 { font-size: 1.9rem !important; font-weight: 800 !important; }
+    h2 { font-size: 1.5rem !important; }
+    h3 { font-size: 1.15rem !important; }
+    p, [data-testid="stCaptionContainer"] { color: var(--muted); }
+
+    .signal-brand {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        margin: 0 0 1.8rem .1rem;
+        color: var(--ink);
+        font: 800 17px "Manrope", sans-serif;
+    }
+    .signal-brand-mark {
+        display: grid;
+        width: 36px;
+        height: 36px;
+        place-items: center;
+        border-radius: 11px;
+        background: var(--blue);
+        box-shadow: 0 7px 17px #4168df35;
+        color: white;
+        font-size: 19px;
+    }
+    .workspace-kicker {
+        margin: 0 0 1rem;
+        color: #8a96a7;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 1.6px;
+    }
+    .sidebar-label {
+        margin: 1.2rem 0 .4rem;
+        color: #9aa5b4;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 1.3px;
+    }
+    [data-testid="stSidebar"] [role="radiogroup"] { gap: 3px; }
+    [data-testid="stSidebar"] [role="radiogroup"] label {
+        min-height: 39px;
+        padding: 5px 10px;
+        border-radius: 9px;
+        color: #5e6b7b;
+        transition: background .15s ease, color .15s ease;
+    }
+    [data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) {
+        background: var(--blue-pale);
+        color: var(--blue-dark);
+        font-weight: 700;
+    }
+    [data-testid="stSidebar"] [role="radiogroup"] label > div:first-child {
+        display: none;
+    }
+
+    div[data-testid="stVerticalBlockBorderWrapper"] {
+        border-color: var(--line);
+        border-radius: 14px;
+        background: #fff;
+        box-shadow: 0 7px 26px #26364a08;
+    }
+    div[data-testid="stAlert"] { border-radius: 10px; }
+    div[data-testid="stExpander"] {
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 11px;
+        background: #fff;
+    }
+    .stButton > button, .stDownloadButton > button,
+    [data-testid="stFormSubmitButton"] > button {
+        min-height: 39px;
+        border-radius: 9px;
+        font-weight: 650;
+        transition: transform .15s ease, border-color .15s ease;
+    }
+    .stButton > button:hover, .stDownloadButton > button:hover,
+    [data-testid="stFormSubmitButton"] > button:hover {
+        border-color: #9aafea;
+        transform: translateY(-1px);
+    }
+    .stButton > button[kind="primary"],
+    [data-testid="stFormSubmitButton"] > button[kind="primary"] {
+        border-color: var(--blue);
+        background: var(--blue);
+        color: white;
+    }
+    .stButton > button[kind="primary"]:hover,
+    [data-testid="stFormSubmitButton"] > button[kind="primary"]:hover {
+        border-color: var(--blue-dark);
+        background: var(--blue-dark);
+    }
+    [data-testid="stMetric"] {
+        padding: 15px 17px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: #fff;
+        box-shadow: 0 5px 20px #26364a06;
+    }
+    [data-testid="stMetricLabel"] { color: var(--muted); }
+    [data-testid="stMetricValue"] {
+        color: var(--ink);
+        font-family: "Manrope", sans-serif;
+    }
+    [data-testid="stDataFrame"] {
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+    }
+    .stTabs [data-baseweb="tab-list"] {
+        gap: 8px;
+        border-bottom: 1px solid var(--line);
+    }
+    .stTabs [data-baseweb="tab"] { padding: 10px 14px; }
+    .stTabs [aria-selected="true"] { color: var(--blue-dark); }
+    input:focus, textarea:focus { border-color: #91a8eb !important; }
+    footer { visibility: hidden; }
+
+    @media (max-width: 800px) {
+        [data-testid="stAppViewContainer"] .main .block-container {
+            padding: 1.4rem 1rem 3rem;
+        }
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
 init_db()
 
 CATS = ["customers", "competitors", "market", "internal"]
@@ -432,7 +599,12 @@ PAGES = {"Setup": page_setup, "Profile": page_profile, "Interview": page_intervi
          "Change business context": page_context,
          "Settings & Health": page_settings}
 
-st.sidebar.title("Signal Stack")
+st.sidebar.markdown(
+    '<div class="signal-brand"><span class="signal-brand-mark">↗</span>'
+    "<span>Signal-Stack</span></div>",
+    unsafe_allow_html=True,
+)
+st.sidebar.markdown('<div class="sidebar-label">COMPANY WORKSPACE</div>', unsafe_allow_html=True)
 cos = company_list()
 cid = None
 if cos:
@@ -450,7 +622,11 @@ if cos:
         ),
         key="selected_company_id",
     )
+else:
+    st.sidebar.caption("Set up your first company to get started.")
+st.sidebar.markdown('<div class="sidebar-label">NAVIGATION</div>', unsafe_allow_html=True)
 page = st.sidebar.radio("Page", list(PAGES))
+st.markdown('<div class="workspace-kicker">COMPANY INTELLIGENCE WORKSPACE</div>', unsafe_allow_html=True)
 if cid is None and page != "Setup":
     st.info("Add a company on the Setup page first.")
 else:
