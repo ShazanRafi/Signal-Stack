@@ -26,171 +26,242 @@ st.set_page_config(
 st.markdown(
     """
     <style>
-    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
     :root {
-        --ink: #111827;
-        --body: #29374a;
-        --muted: #4b5b70;
-        --line: #d7e0eb;
-        --blue: #3158c8;
-        --blue-dark: #2447ae;
-        --blue-pale: #e8efff;
-        --canvas: #f3f6fa;
+        color-scheme: light;
+        --ink: #172433;
+        --body: #2f4051;
+        --muted: #526476;
+        --line: #d6dfe7;
+        --accent: #0f6b62;
+        --accent-dark: #0a554f;
+        --accent-pale: #e4f1ef;
+        --canvas: #f1f4f6;
     }
 
     html, body, [class*="css"] {
-        font-family: "DM Sans", sans-serif;
+        font-family: "Inter", sans-serif;
         color: var(--ink);
     }
-    [data-testid="stAppViewContainer"] .stMarkdown,
-    [data-testid="stAppViewContainer"] .stMarkdown p,
-    [data-testid="stAppViewContainer"] .stMarkdown li,
-    [data-testid="stAppViewContainer"] [data-testid="stWidgetLabel"] label,
-    [data-testid="stAppViewContainer"] [data-testid="stText"],
-    [data-testid="stAppViewContainer"] [data-testid="stMarkdownContainer"] {
-        color: var(--body) !important;
-    }
-    [data-testid="stAppViewContainer"] [data-testid="stCaptionContainer"],
-    [data-testid="stSidebar"] [data-testid="stCaptionContainer"] {
-        color: var(--muted) !important;
-    }
     .stApp { background: var(--canvas); }
-    [data-testid="stHeader"] { background: rgba(243, 246, 250, .96); }
+    [data-testid="stHeader"] { background: rgba(241, 244, 246, .97); }
     [data-testid="stAppViewContainer"] .main .block-container {
         max-width: 1480px;
         padding: 2rem 2.5rem 4rem;
     }
+
+    [data-testid="stMarkdownContainer"] p,
+    [data-testid="stMarkdownContainer"] li,
+    [data-testid="stWidgetLabel"] label {
+        color: var(--body) !important;
+    }
+    [data-testid="stMarkdownContainer"] h1,
+    [data-testid="stMarkdownContainer"] h2,
+    [data-testid="stMarkdownContainer"] h3,
+    [data-testid="stMarkdownContainer"] h4 {
+        color: var(--ink) !important;
+    }
+    [data-testid="stCaptionContainer"] {
+        color: var(--muted) !important;
+    }
     [data-testid="stSidebar"] {
-        background: #fff;
-        border-right: 1px solid var(--line);
+        background: #172735;
+        border-right: 1px solid #263948;
     }
     [data-testid="stSidebar"] > div:first-child { padding-top: 1.3rem; }
 
     h1, h2, h3, h4 {
         color: var(--ink);
-        font-family: "Manrope", sans-serif !important;
-        letter-spacing: -.025em;
+        font-family: "Inter", sans-serif !important;
+        letter-spacing: -.03em;
     }
-    h1 { font-size: 1.9rem !important; font-weight: 800 !important; }
-    h2 { font-size: 1.5rem !important; }
-    h3 { font-size: 1.15rem !important; }
+    h1 { font-size: 1.9rem !important; font-weight: 700 !important; }
+    h2 { font-size: 1.45rem !important; font-weight: 650 !important; }
+    h3 { font-size: 1.1rem !important; font-weight: 650 !important; }
     p { color: var(--body); }
 
     .signal-brand {
         display: flex;
         align-items: center;
-        gap: 11px;
-        margin: 0 0 1.8rem .1rem;
-        color: var(--ink);
-        font: 800 17px "Manrope", sans-serif;
+        gap: 10px;
+        margin: 0 0 1.7rem .1rem;
+        color: #f4f7f9;
+        font: 700 16px "Inter", sans-serif;
     }
     .signal-brand-mark {
         display: grid;
-        width: 36px;
-        height: 36px;
+        width: 34px;
+        height: 34px;
         place-items: center;
-        border-radius: 11px;
-        background: var(--blue);
-        box-shadow: 0 7px 17px #4168df35;
-        color: white;
-        font-size: 19px;
+        border: 1px solid #4b827d;
+        border-radius: 8px;
+        background: #244b4b;
+        color: #d7f0eb;
+        font-size: 18px;
     }
     .workspace-kicker {
         margin: 0 0 1rem;
-        color: #4b5b70;
+        color: #526476;
         font-size: 10px;
-        font-weight: 800;
-        letter-spacing: 1.6px;
+        font-weight: 700;
+        letter-spacing: 1.4px;
     }
     .sidebar-label {
         margin: 1.2rem 0 .4rem;
-        color: #53647a;
+        color: #a4b4c1;
         font-size: 10px;
-        font-weight: 800;
-        letter-spacing: 1.3px;
+        font-weight: 700;
+        letter-spacing: 1.2px;
     }
     [data-testid="stSidebar"] [role="radiogroup"] { gap: 3px; }
     [data-testid="stSidebar"] [role="radiogroup"] label {
-        min-height: 39px;
-        padding: 5px 10px;
-        border-radius: 9px;
-        color: #344256;
+        min-height: 38px;
+        padding: 5px 9px;
+        border-radius: 6px;
+        color: #e0e7ed !important;
         transition: background .15s ease, color .15s ease;
     }
     [data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) {
-        background: var(--blue-pale);
-        color: var(--blue-dark);
+        background: #244542;
+        color: #f0fbf8 !important;
         font-weight: 700;
+    }
+    [data-testid="stSidebar"] label[data-testid="stRadioOption"][data-selected="true"] > div > div:first-child {
+        background: #69a79c !important;
+        border-color: #69a79c !important;
+    }
+    [data-testid="stSidebar"] label[data-testid="stRadioOption"] > div > div:first-child > div:first-child {
+        background: #f0f8f6 !important;
     }
     [data-testid="stSidebar"] [role="radiogroup"] label > div:first-child {
         display: none;
     }
+    [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p {
+        color: #d1dbe3 !important;
+    }
+    [data-testid="stSidebar"] p { color: #d1dbe3 !important; }
+    [data-testid="stSidebar"] [data-testid="stCaptionContainer"] {
+        color: #c1ced8 !important;
+    }
+    [data-testid="stSidebar"] [data-testid="stWidgetLabel"] label {
+        color: #d0dbe3 !important;
+    }
 
     div[data-testid="stVerticalBlockBorderWrapper"] {
         border-color: var(--line);
-        border-radius: 14px;
+        border-radius: 9px;
         background: #fff;
-        box-shadow: 0 7px 26px #26364a08;
+        box-shadow: 0 3px 12px #17243308;
     }
-    div[data-testid="stAlert"] { border-radius: 10px; }
+    div[data-testid="stAlert"] { border-radius: 7px; }
     div[data-testid="stExpander"] {
         overflow: hidden;
         border: 1px solid var(--line);
-        border-radius: 11px;
+        border-radius: 7px;
         background: #fff;
     }
     .stButton > button, .stDownloadButton > button,
     [data-testid="stFormSubmitButton"] > button {
-        min-height: 39px;
-        border-radius: 9px;
-        font-weight: 650;
-        transition: transform .15s ease, border-color .15s ease;
+        min-height: 38px;
+        border-radius: 6px;
+        font-weight: 600;
+        transition: background .15s ease, border-color .15s ease;
     }
-    .stButton > button:hover, .stDownloadButton > button:hover,
-    [data-testid="stFormSubmitButton"] > button:hover {
-        border-color: #8da6e8;
-        transform: translateY(-1px);
+    [data-testid^="stBaseButton-"] {
+        border: 1px solid var(--line) !important;
+        background: #fff !important;
+        color: var(--ink) !important;
     }
-    .stButton > button[kind="primary"],
-    [data-testid="stFormSubmitButton"] > button[kind="primary"] {
-        border-color: var(--blue);
-        background: var(--blue);
-        color: white;
+    [data-testid="stBaseButton-primary"],
+    [data-testid="stBaseButton-primaryFormSubmit"] {
+        border-color: var(--accent) !important;
+        background: var(--accent) !important;
+        color: #fff !important;
     }
-    .stButton > button[kind="primary"]:hover,
-    [data-testid="stFormSubmitButton"] > button[kind="primary"]:hover {
-        border-color: var(--blue-dark);
-        background: var(--blue-dark);
+    [data-testid="stBaseButton-primary"] p,
+    [data-testid="stBaseButton-primaryFormSubmit"] p {
+        color: #fff !important;
+    }
+    [data-testid="stBaseButton-primary"]:hover,
+    [data-testid="stBaseButton-primaryFormSubmit"]:hover {
+        border-color: var(--accent-dark) !important;
+        background: var(--accent-dark) !important;
     }
     [data-testid="stMetric"] {
-        padding: 15px 17px;
+        padding: 14px 16px;
         border: 1px solid var(--line);
-        border-radius: 12px;
+        border-radius: 8px;
         background: #fff;
-        box-shadow: 0 5px 20px #26364a06;
+        box-shadow: 0 2px 9px #17243308;
     }
     [data-testid="stMetricLabel"] { color: var(--muted); }
     [data-testid="stMetricValue"] {
         color: var(--ink);
-        font-family: "Manrope", sans-serif;
+        font-family: "Inter", sans-serif;
     }
     [data-testid="stDataFrame"] {
         overflow: hidden;
         border: 1px solid var(--line);
-        border-radius: 10px;
+        border-radius: 7px;
     }
     .stTabs [data-baseweb="tab-list"] {
         gap: 8px;
         border-bottom: 1px solid var(--line);
     }
     .stTabs [data-baseweb="tab"] { padding: 10px 14px; }
-    .stTabs [aria-selected="true"] { color: var(--blue-dark); }
-    input, textarea, [data-baseweb="select"] > div {
-        color: var(--ink);
-        background-color: #fff;
+    .stTabs [aria-selected="true"] {
+        color: var(--accent-dark);
+        border-bottom-color: var(--accent);
     }
-    input:focus, textarea:focus { border-color: #7896e5 !important; }
+    [data-testid="stForm"] {
+        padding: 1.15rem;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #fff;
+    }
+    [data-testid="stTextInputRootElement"],
+    [data-testid="stTextAreaRootElement"],
+    [data-testid="stNumberInputRootElement"] {
+        border: 1px solid #c3ced8 !important;
+        background: #fff !important;
+        color: var(--ink) !important;
+        border-radius: 6px;
+    }
+    [data-testid="stTextInputField"],
+    [data-testid="stNumberInputField"],
+    [data-testid="stTextAreaRootElement"] textarea {
+        color: var(--ink) !important;
+        background: #fff !important;
+        -webkit-text-fill-color: var(--ink);
+    }
+    [data-baseweb="input"] > div,
+    [data-baseweb="textarea"] > div,
+    [data-baseweb="select"] > div {
+        border-color: #c3ced8 !important;
+        background: #fff !important;
+        border-radius: 6px;
+    }
+    [data-testid="stTextInputField"],
+    [data-testid="stNumberInputField"],
+    [data-testid="stTextAreaRootElement"] textarea,
+    [data-baseweb="select"] input {
+        color: var(--ink) !important;
+        background: transparent !important;
+        -webkit-text-fill-color: var(--ink);
+    }
+    [data-baseweb="input"] input::placeholder,
+    [data-baseweb="textarea"] textarea::placeholder {
+        color: #68798a !important;
+        -webkit-text-fill-color: #68798a;
+    }
+    input[type="radio"] { accent-color: var(--accent) !important; }
+    [data-baseweb="input"] > div:focus-within,
+    [data-baseweb="textarea"] > div:focus-within,
+    [data-baseweb="select"] > div:focus-within {
+        border-color: var(--accent) !important;
+        box-shadow: 0 0 0 1px var(--accent);
+    }
     footer { visibility: hidden; }
 
     @media (max-width: 800px) {
@@ -646,5 +717,7 @@ page = st.sidebar.radio("Page", list(PAGES))
 st.markdown('<div class="workspace-kicker">COMPANY INTELLIGENCE WORKSPACE</div>', unsafe_allow_html=True)
 if cid is None and page != "Setup":
     st.info("Add a company on the Setup page first.")
+elif page == "Setup":
+    page_setup(cid)
 else:
-    PAGES[page](cid) if page != "Setup" else page_setup(cid)
+    PAGES[page](cid)
